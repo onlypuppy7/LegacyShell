@@ -33,6 +33,13 @@ test('zombies challenge requires 50 scored kills on Blue, no primary shots, a fu
     assert.deepEqual(reports, ['sidearm', 'dry_fire', 'shielded']);
     reports.length = 0;
     events['game:zombiesRoundStarted']({ room });
+    const comer = new Player(room, 'comer'); //(the round can start with nobody in it: whoever turns up and is updated is in the round)
+    events['game:playerUpdate']({ this: room, player: comer });
+    kills(comer);
+    await events['game:zombiesRoundFinished']({ room, winner: 'humans', survivors: [comer] });
+    assert.deepEqual(reports, ['comer']);
+    reports.length = 0;
+    events['game:zombiesRoundStarted']({ room });
     kills(dead);
     await events['game:zombiesRoundFinished']({ room, winner: 'zombies', survivors: [dead] });
     assert.deepEqual(reports, []);

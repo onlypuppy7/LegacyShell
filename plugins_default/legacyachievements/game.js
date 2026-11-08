@@ -46,6 +46,7 @@ export class AchievementGame {
         plugins.on('game:playerUpdate', ({ this: room, player }) => {
             const round = rounds.get(room);
             if (round && (room.gameOptions.cheatsEnabled || player.gameOptions?.cheatsEnabled)) round.cheated = true;
+            if (round && !round.players.has(player) && player.client?.isHuman && player.client.loggedIn && player.client.username) round.players.set(player, { username: player.client.username, kills: 0 }); //(a round can start with nobody in it, and whoever comes within the grace period is as much a survivor: zombiesmode only lets them in as humans while that is so)
         });
         plugins.on('game:zombiesRoundFinished', async ({ room, winner, survivors }) => {
             eachPlayer(player => { //Hard Boiled: a run of rounds survived, anything but surviving one breaks it
