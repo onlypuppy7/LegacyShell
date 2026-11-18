@@ -190,7 +190,8 @@ normal sync does not carry sign text.
   has an older cached model set; existing templates and editor saves are preserved.
 - `platforms.js`: validated map definitions, block collision adapters, scoped historical
   queries, bounds, contact detection and passenger transport.
-- `shared.js`: the only player/collider integration layer. It also prepares map loading
+- `projectiles.js`: shot range/cover checks and blast cover with the usual damage falloff.
+- `shared.js`: player/collider integration. It also prepares map loading
   so assigned blocks leave both the static collision grid and static rendered map.
 - `protocol.js`: room clock and per-player simulation time sent in an independent
   packet before ordinary sync. This also works when another plugin replaces/reorders
@@ -296,6 +297,12 @@ players, points, bullets and grenade normals. Geometry extending beyond the plac
 cell is included. Adding a block to `extents.platforms` gives it motion; the imported
 model itself contains no automatic movement. The spinner uses 96 segments and no
 cylinder-specific collision rule.
+Shots cannot reach past their wall distance, and a damage sphere protruding through
+a thin mesh wall does not count as an exposed player. Grenade and rocket blasts use
+surface intersections too, including walls of large meshes outside the placement cell.
+They follow the shot collision/team settings; damage and falloff stay the same.
+`node plugins_default/dynamicmapblocks/test-projectiles.js` checks the imported
+Sisyphus house with players touching either side of its wall and farther inside.
 One platform can contain multiple blocks. A block cannot belong to two platforms.
 Source map data and model/collider templates are not mutated.
 

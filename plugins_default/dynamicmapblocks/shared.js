@@ -3,7 +3,8 @@ import BABYLON from 'babylonjs';
 import { isClient, CONTROL } from '#constants';
 import { plugins } from '#plugins';
 import { PlatformMap, PlatformWorld, PlatformTeams } from './platforms.js';
-import { Bullet, Rocket } from '#bullets';
+import { Bullet, Rocket, getMunitionsManager } from '#bullets';
+import { PlatformProjectiles } from './projectiles.js';
 import { PlatformShapes } from './geometry.js';
 import { PlatformTriggers } from './triggers.js';
 import { PlatformTeleporters } from './teleporters.js';
@@ -67,6 +68,7 @@ export const DynamicMapBlocksPlugin = {
         };
     },
     configure(collider, minMap, sources = []) {
+        PlatformProjectiles.install(collider);
         collider.platformWorld = PlatformTeleporters.attach(new PlatformWorld(PlatformMap.read(minMap).concat(PlatformMap.staticMeshes(minMap)), sources), minMap);
         collider.platformCells = new Map(collider.platformWorld.bodies.filter(body => body.definition.static).map(body => {
             var block = body.definition.blocks[0];
@@ -203,6 +205,7 @@ export const DynamicMapBlocksPlugin = {
         var colliderSetParamsHandler = function (setParams, map, sources, ...args) {
             this.platformMap = map;
             this.platformSources = sources;
+            PlatformProjectiles.install(this);
             return setParams.call(this, map, sources, ...args);
         };
         pluginManager.on('game:colliderSetParams', data => {
@@ -278,6 +281,7 @@ export const DynamicMapBlocksPlugin = {
             shot.prototype.fireThis.dmbWrapped = true;
         });
         PlatformTeleporters.wrapShots(Bullet, Rocket);
+        PlatformProjectiles.wrapRocket(Rocket);
         var colliderRayMapHandler = function (rayCollides, origin, direction, callback) {
             var hit = rayCollides.call(this, origin, direction, callback), landed = null;
             var best = hit?.pick ? BABYLON.Vector3.DistanceSquared(origin, hit.pick.pickedPoint) : Infinity;
@@ -384,6 +388,11 @@ export const DynamicMapBlocksPlugin = {
         });
         var grenadeUpdateHandler = function (update, delta) {
             var collider = this.player?.Collider || this.scene?.room?.Collider, world = collider?.platformWorld;
+            if (!isClient && this.ttl <= 0 && world?.bodies.length) {
+                getMunitionsManager(this.player).grenadePool.recycle(this);
+                PlatformProjectiles.blast(this, collider);
+                return;
+            };
             if (!world?.bodies.length || this.ttl <= 0) return update.call(this, delta);
             var from = this.platformTime ?? world.now(), to = from + delta / 60;
             var bounds = DynamicMapBlocksPlugin.grenadeBounds;

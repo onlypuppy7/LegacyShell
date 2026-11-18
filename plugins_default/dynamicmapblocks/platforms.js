@@ -208,7 +208,7 @@ export class PlatformWorld {
         this.triggered = this.bodies.filter(body => body.progress);
     };
     now() { return this.time ?? this.clock.now(); };
-    as(audience, run, team) { //'players', 'items' or 'bullets', and which team they are on; other queries hit anything solid to any of them
+    as(audience, run, team) { //'players', 'items', 'bullets' or 'blasts', and which team they are on; other queries hit anything solid to any of them
         var previous = [this.audience, this.team];
         this.audience = audience; this.team = team;
         try { return run(); } finally { [this.audience, this.team] = previous; };
@@ -218,7 +218,7 @@ export class PlatformWorld {
         var shot = () => motion.collideBullets === undefined ? allows(motion.collidePlayers) || allows(motion.collideItems) : allows(motion.collideBullets); //older maps: shots stop at whatever anything else does
         if (this.audience === 'items') return allows(motion.collideItems);
         if (this.audience === 'players') return allows(motion.collidePlayers);
-        if (this.audience === 'bullets') return shot();
+        if (this.audience === 'bullets' || this.audience === 'blasts') return shot();
         return allows(motion.collidePlayers) || allows(motion.collideItems) || shot();
     };
     at(time, run) {

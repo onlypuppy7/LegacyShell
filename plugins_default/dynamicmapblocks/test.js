@@ -1046,15 +1046,17 @@ test('client map loading initializes triangle queries without the server-only se
     const clientMeshes = [null, meshes[1], spinner];
     const definition = { width: 24, height: 8, depth: 24, data: { 'dynamic.spinner.mesh': [{ x: 10, y: 1, z: 10 }] } };
     map.data[10][1][10] = { idx: 2, mesh: spinner };
-    const context = vm.createContext({ BABYLON, Player, ColliderConstructor, isClient: true, plugins: manager,
+    const context = vm.createContext({ BABYLON, Math, Player, ColliderConstructor, isClient: true, plugins: manager,
         PlatformMap, PlatformWorld, PlatformTeams, PlatformTeleporters, TeleporterRender: { create() {} }, Bullet, Rocket, PlatformShapes, PlatformAssets, PlatformLighting, PlatformProtocol: { register() {} },
         Collider: clientCollider, map, mapMeshes: clientMeshes, gameScene: scene, MapSigns, SignRender, PlatformRender: { create() {} } });
-    const source = fs.readFileSync(new URL('./shared.js', import.meta.url), 'utf8').replace(/^import .*;\r?$/gm, '').replace(/^export /gm, '');
+    const source = ['projectiles.js', 'shared.js'].map(file => fs.readFileSync(new URL('./' + file, import.meta.url), 'utf8')
+        .replace(/^import .*;\r?$/gm, '').replace(/^export /gm, '')).join('\n');
     vm.runInContext(source, context);
     await manager.emit('createMapCellsMapLoaded', { minMap: definition, gameScene: scene });
     assert.equal(clientCollider.platformMap, map);
     assert.ok(clientCollider.pointCollidesWithMap(new BABYLON.Vector3(10.5, 1.4, 10.5)));
     assert.equal(clientCollider.platformSources, clientMeshes);
+    assert.equal(clientCollider.dmbProjectiles, true);
     map.data[10][1][10] = {};
 });
 test('synchronous hooks run all listeners before returning and retain cancellation', () => {
