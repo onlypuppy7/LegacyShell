@@ -24,6 +24,7 @@ export const LegacyWeatherPlugin = {
 
         this.plugins.on('game:permissionsAfterSetup', this.permissionsAfterSetup.bind(this));
         this.plugins.on('game:GameTypesInit', this.GameTypesInit.bind(this));
+        this.plugins.on('game:roomBuildMap', this.roomBuildMap.bind(this));
         this.plugins.on('game:metaLoop', this.metaLoop.bind(this));
         this.plugins.on('game:LegacyShellOnMessage', this.LegacyShellOnMessage.bind(this));
         this.plugins.on('game:roomParamsUpdated', this.roomParamsUpdated.bind(this));
@@ -259,6 +260,14 @@ export const LegacyWeatherPlugin = {
         data.defaultOptions.plugins.weather = WeatherState.defaultWeather();
         data.defaultOptions.plugins.time = WeatherState.sanitizeTime("day");
         data.defaultOptions.plugins.weatherCycle = { enabled: false, snow: false }; //a gametype can turn this on to get weather that drifts by itself
+    },
+
+    roomBuildMap(data) {
+        var settings = data.minMap?.extents;
+        if (settings?.defaultWeather && typeof settings.defaultWeather === 'object' && !Array.isArray(settings.defaultWeather))
+            data.this.gameOptions.plugins.weather = WeatherState.sanitizeWeather(settings.defaultWeather);
+        if (settings?.defaultTime !== undefined)
+            data.this.gameOptions.plugins.time = WeatherState.sanitizeTime(settings.defaultTime);
     },
 
     // Server-only: keeps the automatic day's clock current, so anyone who joins (or any other settings sync)

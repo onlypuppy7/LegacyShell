@@ -7,13 +7,14 @@ import Comm from '#comm';
 import { devlog } from '#constants';
 //legacyshell: web server
 import express from 'express';
+import { collectSounds } from './sound-catalog.js';
 //
 
 export const PluginMeta = {
     identifier: "legacyshellcore",
     name: 'LegacyShellCore',
     author: 'onlypuppy7',
-    version: '1.0.17',
+    version: '1.0.20',
     descriptionShort: 'Used in the public instance', //displayed when loading
     descriptionLong: 'Used in the public instance',
     legacyShellVersion: 269, //legacy shell version, can be found in /versionEnum.txt, or just on the homescreen
@@ -57,7 +58,9 @@ export class Plugin {
         app.use(express.static(path.join(this.thisDir, 'client')));
     };
 
-    replacementsBefore(data) { //housePromo.json gets baked into the bundle from core's copy, so ours has to go in there too (the static mount above isnt asked any more)
+    async replacementsBefore(data) { //housePromo.json gets baked into the bundle from core's copy, so ours has to go in there too (the static mount above isnt asked any more)
+        var catalog = await collectSounds(data.code.sourceJs, this.insertion.files);
+        data.code.mapEditorJs += '\nvar legacyEditorSounds = ' + JSON.stringify(catalog) + ';\n';
         var image = `https://${data.ss.config.client.this_url}/img/previewImage_LegacyShell.png`; //the share embed picture (discord etc), 1920x1018
         data.replacementsBefore.unshift({ pattern: /<meta property="og:image" content="[^"]*" \/>/, insertion: `<meta property="og:image" content="${image}" />
         <meta property="og:image:type" content="image/png" />
@@ -144,6 +147,7 @@ export class Plugin {
     };
 
     pluginSourceInsertion(data) {
+        this.insertion = data.pluginInsertion;
         data.pluginInsertion.files.push({
             insertBefore: '\nconsole.log("inserting before... (LegacyShellCore)");',
             filepath: path.join(this.thisDir, 'shared.js'),
@@ -170,6 +174,8 @@ export class Plugin {
             filepath: path.join(this.thisDir, 'soundpacks.js'),
             position: 'after'
         });
+        data.pluginInsertion.files.push({ filepath: path.join(this.thisDir, 'ambiance.js'), position: 'after' });
+        data.pluginInsertion.files.push({ filepath: path.join(this.thisDir, 'ambiance-editor.js'), position: 'editor' });
     };
 
     async stampImageDirs(data) {

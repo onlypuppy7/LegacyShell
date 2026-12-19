@@ -9,7 +9,7 @@ export const PluginMeta = {
     identifier: "christmasevent",
     name: 'Christmas Event',
     author: 'onlypuppy7',
-    version: '1.0.1',
+    version: '1.0.2',
     descriptionShort: 'Adds stuff for a Christmas event', //displayed when loading
     descriptionLong: 'Adds stuff for a Christmas event',
     legacyShellVersion: 374, //legacy shell version, can be found in /versionEnum.txt, or just on the homescreen
@@ -39,6 +39,7 @@ export class Plugin {
             insertAfter: '\nconsole.log("inserting after... (ChristmasEvent)!");',
             position: 'before'
         });
+        data.pluginInsertion.files.push({ filepath: path.join(this.thisDir, 'editor.js'), position: 'editor' });
     };
 
     async prepareBabylon(data) {

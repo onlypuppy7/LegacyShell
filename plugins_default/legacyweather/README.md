@@ -6,6 +6,8 @@ Weather and time of day: three independent weather layers (`rain`, `storm`, `sno
 
 Everything lives under `gameOptions.plugins.weather` and `gameOptions.plugins.time`, the same "arbitrary flags for plugins" bucket every room already syncs through `updateRoomParams`.
 
+Map authors can set a starting time and rain, storm and snow intensities in the editor's Appearance settings. With all weather fields blank the gametype's weather is left alone; otherwise blank layers are off. These are saved as `extents.defaultTime` and `extents.defaultWeather`; the latter also accepts the full weather object described below. They apply when the map is built, before seasonal effects, and commands and automatic weather can still change them afterwards. The editor's Disable Seasonal Effects checkbox stops Christmas decorations and its automatic snowfall.
+
 ```js
 gameOptions.plugins.weather = { rain, storm, snow, wind, transitionSecs }
 gameOptions.plugins.time    = "day" | "dusk" | "night" | { preset, sun, fogColor, fogMult, sky, transitionSecs }

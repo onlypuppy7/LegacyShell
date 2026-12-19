@@ -11,7 +11,7 @@ export const PluginMeta = {
     identifier: "legacyweather",
     name: 'LegacyWeather',
     author: 'onlypuppy7 (+Claude)', //NOTE! most of this plugin is VIBECODED.
-    version: '2.3.2',
+    version: '2.3.4',
     descriptionShort: 'Layered rain/storm/snow weather and time of day, with smooth transitions and /weather and /time commands.',
     descriptionLong: 'Independent rain, storm and snow layers (each a 0-1 intensity or an object of tunable parts), wind and time of day, blended smoothly on the client. See README.md.',
     legacyShellVersion: 609,
@@ -30,6 +30,7 @@ export class Plugin {
         this.plugins.on('client:pluginSourceInsertion', this.pluginSourceInsertion.bind(this));
         this.plugins.on('client:onStartServer', this.onStartServer.bind(this));
         this.plugins.on('client:shaderSources', this.shaderSources.bind(this));
+        this.plugins.on('client:replacementsAfter', this.replacementsAfter.bind(this));
     };
 
     async onStartServer(data) {
@@ -55,5 +56,19 @@ console.log("inserting after... (LegacyWeather)!");` : '',
                 position: 'before'
             });
         });
+        data.pluginInsertion.files.push({ filepath: path.join(this.thisDir, 'editor.js'), position: 'editor' });
+    };
+
+    replacementsAfter(data) {
+        data.code.mapEditorHtmlContent = data.code.mapEditorHtmlContent.replace('<!-- tickbox for "Disable Seasonal Effects" -->', `
+                        <label><select id="weatherDefaultTime"><option value="">Default</option><option>day</option><option>golden</option><option>sunrise</option><option>sunset</option><option>dawn</option><option>dusk</option><option>twilight</option><option>night</option><option>auto</option></select> &nbsp;Time of Day</label>
+                        <p></p>
+                        <label><input id="weatherDefaultRain" type="number" min="0" max="1" step="0.1" placeholder="0" style="width: 4em; opacity: 1;"> &nbsp;Rain</label>
+                        <p></p>
+                        <label><input id="weatherDefaultStorm" type="number" min="0" max="1" step="0.1" placeholder="0" style="width: 4em; opacity: 1;"> &nbsp;Storm</label>
+                        <p></p>
+                        <label><input id="weatherDefaultSnow" type="number" min="0" max="1" step="0.1" placeholder="0" style="width: 4em; opacity: 1;"> &nbsp;Snow</label>
+                        <p></p>
+                        <!-- tickbox for "Disable Seasonal Effects" -->`);
     };
 };
