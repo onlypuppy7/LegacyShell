@@ -281,7 +281,11 @@ export const DynamicMapBlocksPlugin = {
             shot.prototype.fireThis.dmbWrapped = true;
         });
         PlatformTeleporters.wrapShots(Bullet, Rocket);
-        PlatformProjectiles.wrapRocket(Rocket);
+        pluginManager.on('game:rocketExplode', data => {
+            if (data.handled) return;
+            var rocket = data.rocket;
+            data.handled = PlatformProjectiles.blast(rocket, rocket.player?.Collider || rocket.scene?.room?.Collider);
+        });
         var colliderRayMapHandler = function (rayCollides, origin, direction, callback) {
             var hit = rayCollides.call(this, origin, direction, callback), landed = null;
             var best = hit?.pick ? BABYLON.Vector3.DistanceSquared(origin, hit.pick.pickedPoint) : Infinity;

@@ -512,7 +512,22 @@ export class RoomConstructor {
         // process.exit(0);
     };
 
+    syncVerticalMovement() {
+        var players = this.players_by_id.filter(player => player?.syncVerticalMovement);
+        if (!players.length) return;
+        var output = new Comm.Out();
+        output.packInt8U(Comm.Code.verticalMovement);
+        output.packInt8U(players.length);
+        for (var player of players) {
+            player.packVerticalMovement(output);
+            if (!player.playing || !player.jumping || player.climbing || player.modifiers.noclip) player.syncVerticalMovement = false;
+        };
+        //send separately: plugins can replace the normal room sync
+        this.sendToAll(output, null, "verticalMovement");
+    };
+
     async sync() {
+        this.syncVerticalMovement();
         var output = new Comm.Out();
         await plugins.emit('clientSync', {this: this, output});
         for (const client of this.clients_by_id) {

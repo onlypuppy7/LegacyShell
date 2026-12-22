@@ -11,7 +11,7 @@ export const PluginMeta = {
     identifier: 'dynamicmapblocks',
     name: 'dynamicmapblocks',
     author: 'onlypuppy7 (+Codex)', //NOTE! this plugin is VIBECODED.
-    version: '1.12.1',
+    version: '1.12.2',
     descriptionShort: 'Moving blocks, teleporters and signs',
     descriptionLong: 'Shared platform geometry, motion and passenger transport, teleporter pads, written signboards and messages to read up close.',
     legacyShellVersion: 665,

@@ -26,6 +26,10 @@ export function Gun(player, subClass) {
 Gun.prototype.update = function (delta) {
     this.actor && this.actor.update(delta);
 };
+Gun.prototype.canFire = function () {
+    return this.player.rofCountdown <= 0;
+};
+Gun.prototype.canAim = true;
 Gun.prototype.collectAmmo = function () {
     return this.actor ? (this.ammo.store = Math.min(this.ammo.storeMax, this.ammo.store + this.ammo.pickup), true) : this.ammo.store < this.ammo.storeMax && (this.ammo.store = Math.min(this.ammo.storeMax, this.ammo.store + this.ammo.pickup), true)
 };

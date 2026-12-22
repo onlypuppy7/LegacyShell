@@ -253,6 +253,7 @@ export const PlatformTeleporters = {
         world.shooterTime = shot.player?.platformTime; //a shot is dated by the shooter's clock, like when it was fired
         var res; try { res = world.as('bullets', () => collider.rayCollidesWithMap(origin, direction, collider.dmbProjectile ||= collider.projectileCollidesWithCell.bind(collider)), team); } finally { world.shooterTime = undefined; };
         shot.range = res ? BABYLON.Vector3.Distance(origin, res.pick.pickedPoint) : shot.weaponClass.range;
+        if ('mapImpact' in shot) shot.mapImpact = res ? res.pick.pickedPoint.clone() : null;
         if (shot.actor) {
             if (res) shot.end.copyFrom(res.pick.pickedPoint);
             shot.actor.mesh.position.set(spot.x, spot.y, spot.z);

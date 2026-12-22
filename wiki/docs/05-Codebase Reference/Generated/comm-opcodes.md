@@ -49,6 +49,7 @@ Every entry in `Comm.Code` (`src/shell/comm.js`), extracted directly from source
 | `loginRequired` | `38` | SERVER: unused/unknown |
 | `banned` | `39` | SERVER: have been booted from a game. |
 | `gameLocked` | `40` | SERVER: room has been locked from the public. doesnt seem to have kicked them. |
+| `verticalMovement` | `41` | LEGACYSHELL ADDED SERVER: initial impulse and authoritative vertical movement until landing |
 | `startReload` | `48` | - |
 | `fire` | `49` | - |
 | `setGameOwner` | `50` | LEGACYSHELL ADDED SERVER: room has a new owner set |

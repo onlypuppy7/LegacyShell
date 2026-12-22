@@ -1,6 +1,7 @@
 //plugin: dynamicmapblocks
 import BABYLON from 'babylonjs';
 import { isClient, iteratePlayers } from '#constants';
+import { applyExplosionHit } from '#bullets';
 
 export const PlatformProjectiles = {
     install(collider) {
@@ -40,17 +41,8 @@ export const PlatformProjectiles = {
             var modifier = explosion.player.modifiers.scale * (.5 / Math.min(scale, 5));
             var damage = explosion.damage * modifier / Math.pow(distance * .7, 2 / Math.max(scale / 10, 1));
             if (explosion.player.modifiers.damageModifier < 1) damage *= explosion.player.modifiers.damageModifier;
-            player.hit(damage, explosion.player, explosion.x, explosion.y, undefined, explosion.damage);
+            applyExplosionHit(explosion, player, damage);
         }), explosion.player.team);
         return true;
-    },
-    wrapRocket(Rocket) {
-        var explode = Rocket.prototype.explode;
-        if (explode.dmbCover) return;
-        Rocket.prototype.explode = function (...args) {
-            if (!PlatformProjectiles.blast(this, this.player?.Collider || this.scene?.room?.Collider)) return explode.apply(this, args);
-            this.remove();
-        };
-        Rocket.prototype.explode.dmbCover = true;
     },
 };

@@ -565,6 +565,13 @@ const Comm = {
         */
         gameLocked: 40,
 
+        /** LEGACYSHELL ADDED
+         *
+         * SERVER: initial impulse and authoritative vertical movement until landing
+         * @constant {number}
+         */
+        verticalMovement: 41,
+
         startReload: 48,
 
         fire: 49,

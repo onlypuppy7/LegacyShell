@@ -660,6 +660,8 @@ class Player {
         };
     };
     resetStateBuffer() {
+        this.syncVerticalMovement = false;
+        this.pendingVerticalState = null;
         for (var i = 0; i < stateBufferSize; i++) {
             this.stateBuffer[i] = {
                 delta: 0,
@@ -849,6 +851,26 @@ class Player {
         this.jumping = jumping;
         this.stateBuffer[this.stateIdx].jumping = jumping;
     };
+    applyVerticalImpulse(velocity) {
+        if (!this.playing) return;
+        this.dy = velocity;
+        this.setJumping(true);
+        this.corrected.dy = 0;
+        if (isServer) {
+            this.syncVerticalMovement = true;
+            var output = new Comm.Out();
+            output.packInt8U(Comm.Code.verticalMovement);
+            output.packInt8U(1);
+            this.packVerticalMovement(output, true);
+            this.client.sendToAll(output, "verticalMovement");
+        };
+    };
+    packVerticalMovement(output, impulse = false) {
+        output.packInt8U(this.id);
+        output.packInt8U((this.jumping ? 1 : 0) | (this.isFalling ? 2 : 0) | (this.jumpHeld ? 4 : 0) | (impulse ? 8 : 0));
+        output.packInt8U(this.jumps);
+        if (impulse) output.packFloat(this.dy);
+    };
     snapshotAmmo() {
         this.ammoSnapshots = this.ammoSnapshots || {};
         this.ammoSnapshots[this.classIdx] = JSON.parse(JSON.stringify(this.weapon.ammo));
@@ -985,7 +1007,7 @@ class Player {
     fire() {
         if (0 < this.shield) {
             this.releaseTrigger();
-        } else if (this.isAtReady() && this.rofCountdown <= 0) {
+        } else if (this.isAtReady() && this.weapon.canFire()) {
             if (0 < this.weapon.ammo.rounds && this.isSteady()) {
                 if (this.actor) {
                     this.actor.fire()
@@ -1020,7 +1042,7 @@ class Player {
     pullTrigger() {
         if (1 == grenadePowerUp && me.grenadeCountdown <= 0) {
             this.cancelGrenade();
-        } else if (this.isAtReady() && this.rofCountdown <= 0) {
+        } else if (this.isAtReady() && this.weapon.canFire()) {
             if (this.weapon.ammo.rounds > 0) {
                 if (this.isSteady()) {
                     this.triggerPulled = true;

@@ -2768,54 +2768,54 @@ Every `plugins.emit(...)` and `plugins.emitSync(...)` call site found in the fil
 | `roomParamsUpdated` | `server-client/src/client-static/src/shellshock.min.js:476` | `{ roomParamsObj }` | A Comm.Code.updateRoomParams payload was just parsed (cheatsEnabled/Object.assign already handled by core) - lets a plugin render its own gameOptions.plugins-owned fields (e.g. legacyweather's weather/time rendering). |
 | `roundEndSFX` | `server-client/src/client-static/src/shellshock.min.js:524` | `{roundLength, roundEndTime, betweenRounds}` | Round-end sound/UI cue. |
 | `playerDeathAnimation` | `server-client/src/client-static/src/shellshock.min.js:708` | `{killedPlayer}` | A player's death animation is playing. |
-| `inGameSync1` | `server-client/src/client-static/src/shellshock.min.js:842` | `{ id, stateIdx, x, y, z, dx, dy, dz, climbing, pingLevelInt }` | First stage of processing an incoming per-player sync entry. |
-| `inGameSync2` | `server-client/src/client-static/src/shellshock.min.js:945` | `{ id, stateIdx, x, y, z, dx, dy, dz, climbing, pingLevelInt, dist, player }` | Second stage of processing an incoming per-player sync entry (remote players, distance-based detail). |
-| `inGameSync3` | `server-client/src/client-static/src/shellshock.min.js:979` | `{ id, stateIdx, x, y, z, dx, dy, dz, climbing, pingLevelInt, player }` | Third stage of processing an incoming per-player sync entry. |
-| `clearItemButtons` | `server-client/src/client-static/src/shellshock.min.js:1428` | `{ i, canvas }` | Shop/loadout UI item-button reset. |
-| `encloseRenderPageFunc` | `server-client/src/client-static/src/shellshock.min.js:1645` | `{ i, b, canvas, renderingItem, locked, requiresPhysicalUnlock }` | Rendering one catalog item tile in the shop UI. |
-| `playerActorBodyMeshCreated` | `server-client/src/client-static/src/shellshock.min.js:2023` | `{ playerActor: this, bodyMesh: this.bodyMesh, player }` | A player's visual body mesh finished loading. |
-| `playerActorShadowRenderList` | `server-client/src/client-static/src/shellshock.min.js:2055` | `{ playerActor: this, shadowGen: shadowGen }` | The player mesh was registered with the shadow generator. |
-| `playerActorRemoveFromPlay` | `server-client/src/client-static/src/shellshock.min.js:2332` | `{ playerActor: this }` | A player's visual actor is being hidden (died or left). |
-| `playerActorRestoreToPlay` | `server-client/src/client-static/src/shellshock.min.js:2341` | `{ playerActor: this }` | A player's visual actor is being restored (respawned). |
-| `grenadeActorFlashing` | `server-client/src/client-static/src/shellshock.min.js:2494` | `{ grenadeActor: this }` | Every frame a live grenade's beep light is on (its emissive flash colour is set). fancygraphics hangs its grenade glow off this. |
-| `bulletActorFired` | `server-client/src/client-static/src/shellshock.min.js:2545` | `{ bulletActor: this }` | A visual bullet actor was fired client-side. |
-| `rocketActorFlying` | `server-client/src/client-static/src/shellshock.min.js:2611` | `{ rocketActor: this }` | Every frame a fired rocket's mesh is enabled and has just been moved to the rocket's position. |
-| `gunActorSetup` | `server-client/src/client-static/src/shellshock.min.js:2630` | `{ gunActor: this, shadowGen }` | A weapon's visual model finished setup. |
-| `gunActorFired` | `server-client/src/client-static/src/shellshock.min.js:2710` | `{ gunActor: this }` | A gun actor fired client-side (any player), right after its fire sound plays and before the muzzle flash is shown. |
-| `onPageLoadedEnd` | `server-client/src/client-static/src/shellshock.min.js:3573` | `{}` | The game's HTML page finished loading. |
-| `playPressed` | `server-client/src/client-static/src/shellshock.min.js:3581` | `` | PLAY was pressed (on the main menu, or in the game menu): anything open over it, like a profile or the settings, should close. |
-| `joinGame` | `server-client/src/client-static/src/shellshock.min.js:3607` | `{ joinGameIdPassed }` | The client is about to send its join request. |
-| `onExtraParams` | `server-client/src/client-static/src/shellshock.min.js:3702` | `{ extraParams }` | Extra join params (session, custom map, etc.) are being assembled. |
-| `clientOnExtraGameInfo` | `server-client/src/client-static/src/shellshock.min.js:3812` | `{ extraInfo }` | Extra per-game info received from the server after joining. |
-| `onShadowGeneratorCreated` | `server-client/src/client-static/src/shellshock.min.js:4083` | `{ shadowGen }` | The Babylon shadow generator was created for the scene. |
-| `loadMaterials` | `server-client/src/client-static/src/shellshock.min.js:4377` | `{ scene }` | Core's built-in materials have just been defined - lets a plugin define its own right after (e.g. legacyweather's wet material). |
-| `loadSounds` | `server-client/src/client-static/src/shellshock.min.js:4431` | `{ soundsList }` | Before the Apollo/Howler sound list is loaded. |
-| `createMapCellsMapLoaded` | `server-client/src/client-static/src/shellshock.min.js:4562` | `{ minMap, SPS, gameScene, shadowGen, shadowLight }` | The raw map JSON has been fetched and is about to be turned into cells. |
-| `modifyMinMap` | `server-client/src/client-static/src/shellshock.min.js:4612` | `event` | A direct hook to rewrite the map data itself before cell generation. |
-| `createMapCells` | `server-client/src/client-static/src/shellshock.min.js:4639` | `{ minMap, SPS, gameScene, shadowGen, shadowLight }` | Map cells are being generated from `minMap`. |
-| `lightmapReady` | `server-client/src/client-static/src/shellshock.min.js:4887` | `{ gameScene, lightMap, w, h, d }` | Synchronous notification after the static light field is calculated, before applying it to terrain. Payload includes scene, lightMap and grid dimensions w/h/d; reuse the field without new raycasts. |
-| `onMapCompleteBeforeSetup` | `server-client/src/client-static/src/shellshock.min.js:5045` | `{ gameScene, minMap }` | Before final map setup finishes. |
-| `onMapComplete` | `server-client/src/client-static/src/shellshock.min.js:5074` | `{ gameScene }` | After final map setup finishes. |
-| `resetGamePlayer` | `server-client/src/client-static/src/shellshock.min.js:5348` | `{player}` | Client-local counterpart to the server's `resetGamePlayer` — round-scoped UI/state reset. |
-| `leaveGame` | `server-client/src/client-static/src/shellshock.min.js:5470` | `{}` | The player is leaving the game for the main menu - fired just before the game scene is disposed. A plugin should stop anything it started for the game (sounds, timers). |
-| `playerClicked` | `server-client/src/client-static/src/shellshock.min.js:5693` | `click` | A current player-list entry was clicked, before the default player menu opens. Receives `{ player, playerId, uniqueId, username, event, handled }`. Set `handled = true` on this event object to replace the default menu; it is local to this click and supports async listeners. The player is checked again after listeners finish, so a departed player or reused slot cannot open the fallback menu. LegacyProfiles consumes this event to open its profile viewer. |
-| `addKillTextBefore` | `server-client/src/client-static/src/shellshock.min.js:5792` | `{msgs}` | Before the kill-feed text is rendered. |
-| `onBalanceUpdated` | `server-client/src/client-static/src/shellshock.min.js:5814` | `{balance: playerAccount.currentBalance}` | The player's currency balance display changed. |
-| `onResourcesLoadedEnd` | `server-client/src/client-static/src/shellshock.min.js:5867` | `{}` | All game resources (models/sounds/textures) finished loading. |
-| `shadowsToggled` | `server-client/src/client-static/src/shellshock.min.js:6665` | `{ shadowsEnabled: false }` | Shadows were just switched on or off (by the settings or the auto-detail optimiser) and the map's material swapped with them; `data.shadowsEnabled` is the new state. Lets a plugin re-apply anything that replaces the map material. |
-| `shadowsToggled` | `server-client/src/client-static/src/shellshock.min.js:6672` | `{ shadowsEnabled: true }` | Shadows were just switched on or off (by the settings or the auto-detail optimiser) and the map's material swapped with them; `data.shadowsEnabled` is the new state. Lets a plugin re-apply anything that replaces the map material. |
-| `explosionSpriteAfter` | `server-client/src/client-static/src/shellshock.min.js:7224` | `{ sprite: s, manager, isFire: manager == explosionFireManager }` | After an explosion or rocket-trail smoke/fire sprite has been set up (spawned with its animColors, which are re-applied to sprite.color every tick, so a plugin recolours them by replacing sprite.animColors). |
-| `explosionFx` | `server-client/src/client-static/src/shellshock.min.js:7229` | `{ x, y, z, damage, radius }` | An explosion's visual effects are about to be spawned client-side (grenade or rocket), with its position, damage and radius. |
-| `shellFragBurstBefore` | `server-client/src/client-static/src/shellshock.min.js:7257` | `{ player, count, theSize, theAnimLength }` | Before a shell-casing particle burst effect plays. |
-| `shellFragBurstAfter` | `server-client/src/client-static/src/shellshock.min.js:7286` | `{ player, count }` | After an egg's shell fragments have been spawned (death or heavy damage); the fragment sprites are in shellFragManager. |
-| `yolkBurstAfter` | `server-client/src/client-static/src/shellshock.min.js:7314` | `{ player, manager: yolkManager }` | After the yolk particles of an egg death have been spawned; `manager` is the yolk sprite manager. |
-| `syncToServer` | `server-client/src/client-static/src/shellshock.min.js:7995` | `{loadout}` | The client is about to push a loadout change to the server. |
-| `waitForSetupAndAuthComplete` | `server-client/src/client-static/src/shellshock.min.js:8280` | `{waitIteration}` | The startup poll loop, waiting for auth and page setup to both finish, has started. |
-| `waitForSetupAndAuthCompleteCheck` | `server-client/src/client-static/src/shellshock.min.js:8293` | `{waitIteration, customizer, authAttemptComplete, houseAdsLoaded}` | The startup poll loop is checking whether auth and page setup have both finished yet. |
-| `waitForSetupAndAuthCompleteReady` | `server-client/src/client-static/src/shellshock.min.js:8296` | `{waitIteration}` | The startup poll loop has confirmed both auth and page setup are ready. |
-| `setupComplete` | `server-client/src/client-static/src/shellshock.min.js:8317` | `{}` | The startup poll loop concluded successfully. |
-| `playPressed` | `server-client/src/client-static/src/shellshock.min.js:8632` | `` | PLAY was pressed (on the main menu, or in the game menu): anything open over it, like a profile or the settings, should close. |
-| `reachedEnd` | `server-client/src/client-static/src/shellshock.min.js:9311` | `{}` | End of the whole client script file, once. |
+| `inGameSync1` | `server-client/src/client-static/src/shellshock.min.js:862` | `{ id, stateIdx, x, y, z, dx, dy, dz, climbing, pingLevelInt }` | First stage of processing an incoming per-player sync entry. |
+| `inGameSync2` | `server-client/src/client-static/src/shellshock.min.js:975` | `{ id, stateIdx, x, y, z, dx, dy, dz, climbing, pingLevelInt, dist, player }` | Second stage of processing an incoming per-player sync entry (remote players, distance-based detail). |
+| `inGameSync3` | `server-client/src/client-static/src/shellshock.min.js:1010` | `{ id, stateIdx, x, y, z, dx, dy, dz, climbing, pingLevelInt, player }` | Third stage of processing an incoming per-player sync entry. |
+| `clearItemButtons` | `server-client/src/client-static/src/shellshock.min.js:1459` | `{ i, canvas }` | Shop/loadout UI item-button reset. |
+| `encloseRenderPageFunc` | `server-client/src/client-static/src/shellshock.min.js:1676` | `{ i, b, canvas, renderingItem, locked, requiresPhysicalUnlock }` | Rendering one catalog item tile in the shop UI. |
+| `playerActorBodyMeshCreated` | `server-client/src/client-static/src/shellshock.min.js:2054` | `{ playerActor: this, bodyMesh: this.bodyMesh, player }` | A player's visual body mesh finished loading. |
+| `playerActorShadowRenderList` | `server-client/src/client-static/src/shellshock.min.js:2086` | `{ playerActor: this, shadowGen: shadowGen }` | The player mesh was registered with the shadow generator. |
+| `playerActorRemoveFromPlay` | `server-client/src/client-static/src/shellshock.min.js:2363` | `{ playerActor: this }` | A player's visual actor is being hidden (died or left). |
+| `playerActorRestoreToPlay` | `server-client/src/client-static/src/shellshock.min.js:2372` | `{ playerActor: this }` | A player's visual actor is being restored (respawned). |
+| `grenadeActorFlashing` | `server-client/src/client-static/src/shellshock.min.js:2525` | `{ grenadeActor: this }` | Every frame a live grenade's beep light is on (its emissive flash colour is set). fancygraphics hangs its grenade glow off this. |
+| `bulletActorFired` | `server-client/src/client-static/src/shellshock.min.js:2576` | `{ bulletActor: this }` | A visual bullet actor was fired client-side. |
+| `rocketActorFlying` | `server-client/src/client-static/src/shellshock.min.js:2642` | `{ rocketActor: this }` | Every frame a fired rocket's mesh is enabled and has just been moved to the rocket's position. |
+| `gunActorSetup` | `server-client/src/client-static/src/shellshock.min.js:2661` | `{ gunActor: this, shadowGen }` | A weapon's visual model finished setup. |
+| `gunActorFired` | `server-client/src/client-static/src/shellshock.min.js:2742` | `{ gunActor: this }` | A gun actor fired client-side (any player), right after its fire sound plays and before the muzzle flash is shown. |
+| `onPageLoadedEnd` | `server-client/src/client-static/src/shellshock.min.js:3605` | `{}` | The game's HTML page finished loading. |
+| `playPressed` | `server-client/src/client-static/src/shellshock.min.js:3613` | `` | PLAY was pressed (on the main menu, or in the game menu): anything open over it, like a profile or the settings, should close. |
+| `joinGame` | `server-client/src/client-static/src/shellshock.min.js:3639` | `{ joinGameIdPassed }` | The client is about to send its join request. |
+| `onExtraParams` | `server-client/src/client-static/src/shellshock.min.js:3734` | `{ extraParams }` | Extra join params (session, custom map, etc.) are being assembled. |
+| `clientOnExtraGameInfo` | `server-client/src/client-static/src/shellshock.min.js:3844` | `{ extraInfo }` | Extra per-game info received from the server after joining. |
+| `onShadowGeneratorCreated` | `server-client/src/client-static/src/shellshock.min.js:4115` | `{ shadowGen }` | The Babylon shadow generator was created for the scene. |
+| `loadMaterials` | `server-client/src/client-static/src/shellshock.min.js:4409` | `{ scene }` | Core's built-in materials have just been defined - lets a plugin define its own right after (e.g. legacyweather's wet material). |
+| `loadSounds` | `server-client/src/client-static/src/shellshock.min.js:4463` | `{ soundsList }` | Before the Apollo/Howler sound list is loaded. |
+| `createMapCellsMapLoaded` | `server-client/src/client-static/src/shellshock.min.js:4594` | `{ minMap, SPS, gameScene, shadowGen, shadowLight }` | The raw map JSON has been fetched and is about to be turned into cells. |
+| `modifyMinMap` | `server-client/src/client-static/src/shellshock.min.js:4644` | `event` | A direct hook to rewrite the map data itself before cell generation. |
+| `createMapCells` | `server-client/src/client-static/src/shellshock.min.js:4671` | `{ minMap, SPS, gameScene, shadowGen, shadowLight }` | Map cells are being generated from `minMap`. |
+| `lightmapReady` | `server-client/src/client-static/src/shellshock.min.js:4919` | `{ gameScene, lightMap, w, h, d }` | Synchronous notification after the static light field is calculated, before applying it to terrain. Payload includes scene, lightMap and grid dimensions w/h/d; reuse the field without new raycasts. |
+| `onMapCompleteBeforeSetup` | `server-client/src/client-static/src/shellshock.min.js:5077` | `{ gameScene, minMap }` | Before final map setup finishes. |
+| `onMapComplete` | `server-client/src/client-static/src/shellshock.min.js:5106` | `{ gameScene }` | After final map setup finishes. |
+| `resetGamePlayer` | `server-client/src/client-static/src/shellshock.min.js:5380` | `{player}` | Client-local counterpart to the server's `resetGamePlayer` — round-scoped UI/state reset. |
+| `leaveGame` | `server-client/src/client-static/src/shellshock.min.js:5502` | `{}` | The player is leaving the game for the main menu - fired just before the game scene is disposed. A plugin should stop anything it started for the game (sounds, timers). |
+| `playerClicked` | `server-client/src/client-static/src/shellshock.min.js:5725` | `click` | A current player-list entry was clicked, before the default player menu opens. Receives `{ player, playerId, uniqueId, username, event, handled }`. Set `handled = true` on this event object to replace the default menu; it is local to this click and supports async listeners. The player is checked again after listeners finish, so a departed player or reused slot cannot open the fallback menu. LegacyProfiles consumes this event to open its profile viewer. |
+| `addKillTextBefore` | `server-client/src/client-static/src/shellshock.min.js:5824` | `{msgs}` | Before the kill-feed text is rendered. |
+| `onBalanceUpdated` | `server-client/src/client-static/src/shellshock.min.js:5846` | `{balance: playerAccount.currentBalance}` | The player's currency balance display changed. |
+| `onResourcesLoadedEnd` | `server-client/src/client-static/src/shellshock.min.js:5899` | `{}` | All game resources (models/sounds/textures) finished loading. |
+| `shadowsToggled` | `server-client/src/client-static/src/shellshock.min.js:6697` | `{ shadowsEnabled: false }` | Shadows were just switched on or off (by the settings or the auto-detail optimiser) and the map's material swapped with them; `data.shadowsEnabled` is the new state. Lets a plugin re-apply anything that replaces the map material. |
+| `shadowsToggled` | `server-client/src/client-static/src/shellshock.min.js:6704` | `{ shadowsEnabled: true }` | Shadows were just switched on or off (by the settings or the auto-detail optimiser) and the map's material swapped with them; `data.shadowsEnabled` is the new state. Lets a plugin re-apply anything that replaces the map material. |
+| `explosionSpriteAfter` | `server-client/src/client-static/src/shellshock.min.js:7256` | `{ sprite: s, manager, isFire: manager == explosionFireManager }` | After an explosion or rocket-trail smoke/fire sprite has been set up (spawned with its animColors, which are re-applied to sprite.color every tick, so a plugin recolours them by replacing sprite.animColors). |
+| `explosionFx` | `server-client/src/client-static/src/shellshock.min.js:7261` | `{ x, y, z, damage, radius }` | An explosion's visual effects are about to be spawned client-side (grenade or rocket), with its position, damage and radius. |
+| `shellFragBurstBefore` | `server-client/src/client-static/src/shellshock.min.js:7289` | `{ player, count, theSize, theAnimLength }` | Before a shell-casing particle burst effect plays. |
+| `shellFragBurstAfter` | `server-client/src/client-static/src/shellshock.min.js:7318` | `{ player, count }` | After an egg's shell fragments have been spawned (death or heavy damage); the fragment sprites are in shellFragManager. |
+| `yolkBurstAfter` | `server-client/src/client-static/src/shellshock.min.js:7346` | `{ player, manager: yolkManager }` | After the yolk particles of an egg death have been spawned; `manager` is the yolk sprite manager. |
+| `syncToServer` | `server-client/src/client-static/src/shellshock.min.js:8027` | `{loadout}` | The client is about to push a loadout change to the server. |
+| `waitForSetupAndAuthComplete` | `server-client/src/client-static/src/shellshock.min.js:8312` | `{waitIteration}` | The startup poll loop, waiting for auth and page setup to both finish, has started. |
+| `waitForSetupAndAuthCompleteCheck` | `server-client/src/client-static/src/shellshock.min.js:8325` | `{waitIteration, customizer, authAttemptComplete, houseAdsLoaded}` | The startup poll loop is checking whether auth and page setup have both finished yet. |
+| `waitForSetupAndAuthCompleteReady` | `server-client/src/client-static/src/shellshock.min.js:8328` | `{waitIteration}` | The startup poll loop has confirmed both auth and page setup are ready. |
+| `setupComplete` | `server-client/src/client-static/src/shellshock.min.js:8349` | `{}` | The startup poll loop concluded successfully. |
+| `playPressed` | `server-client/src/client-static/src/shellshock.min.js:8664` | `` | PLAY was pressed (on the main menu, or in the game menu): anything open over it, like a profile or the settings, should close. |
+| `reachedEnd` | `server-client/src/client-static/src/shellshock.min.js:9343` | `{}` | End of the whole client script file, once. |
 | `loadMeshesBeforeMaterial` | `server-client/src/client-static/editor/js/mapEdit.js:88280` | `{mesh}` | Same hook as the shared `loading.js` version, duplicated for the standalone map-editor page. |
 | `editorPointerDown` | `server-client/src/client-static/editor/js/mapEdit.js:88869` | `{ event: evt, pick: pickResult }` | Before the normal editor pointer-down action. Synchronous and cancellable. |
 | `editorPointerUp` | `server-client/src/client-static/editor/js/mapEdit.js:88942` | `{ event: evt, pick: pickResult }` | Before the normal editor pointer-up action. Synchronous and cancellable. |
@@ -2919,60 +2919,60 @@ Every `plugins.emit(...)` and `plugins.emitSync(...)` call site found in the fil
 | `metaLoop` | `server-game/src/rooms.js:461` | `{this: this, fromDisconnect}` | The ~2000ms "meta" loop (idle-kick, weather triggers, empty-room destroy) is running. |
 | `metaLoopClients` | `server-game/src/rooms.js:467` | `{this: this, client, fromDisconnect}` | Per-client step within the meta loop. |
 | `roomDestroy` | `server-game/src/rooms.js:492` | `{this: this}` | The room is being torn down. |
-| `clientSync` | `server-game/src/rooms.js:517` | `{this: this, output}` | Building the full-state sync packet — fires once, before the per-client loop below. |
-| `clientSyncLoop` | `server-game/src/rooms.js:520` | `{ this: this, client, output }` | Building the full-state sync packet — fires once per client; a plugin can set `plugins.cancel` here to replace the default position data with its own (e.g. occlusion-based visibility filtering). |
-| `clientSyncEnd` | `server-game/src/rooms.js:526` | `{this: this, output}` | Building the full-state sync packet — fires once at the end, after every client has been packed. |
-| `joinPlayer` | `server-game/src/rooms.js:532` | `{this: this, info}` | A player is joining this room. |
-| `registerPlayerClient` | `server-game/src/rooms.js:547` | `{this: this, client}` | The new `ClientConstructor` is registered into the room's player list. |
-| `disconnectClient` | `server-game/src/rooms.js:553` | `{this: this, client}` | A player is leaving/disconnecting — the closest real equivalent to a "leave" hook (there is no separate `leavePlayer` event, despite the naming symmetry you might expect with `joinPlayer`). |
-| `getPlayerCountLoop` | `server-game/src/rooms.js:586` | `{this: this, count, uuids, usernames, sessions, player, extraDetails}` | Computing the room's live player count/roster — fires once per player being counted. |
-| `getPlayerCount` | `server-game/src/rooms.js:590` | `{this: this, count, uuids, usernames, sessions, extraDetails}` | Computing the room's live player count/roster — fires once with the final tally. |
-| `getOldestClientLoop` | `server-game/src/rooms.js:601` | `{this: this, client, oldestClient, oldestTime}` | Finding the longest-connected client (used for game-owner fallback) — fires once per client being checked. |
-| `getOldestClient` | `server-game/src/rooms.js:608` | `{this: this, oldestClient}` | Finding the longest-connected client (used for game-owner fallback) — fires once with the result. |
-| `packSetGameOwner` | `server-game/src/rooms.js:613` | `{this: this, output}` | Building the "game owner" packet — fires before the packet body is assembled. |
-| `packSetGameOwnerFound` | `server-game/src/rooms.js:615` | `{this: this, output}` | Building the "game owner" packet — fires once an owner has actually been found. |
-| `setGameOwner` | `server-game/src/rooms.js:623` | `{this: this}` | Game-owner assignment/reassignment is starting (private rooms only have an owner). |
-| `setGameOwnerPrivate` | `server-game/src/rooms.js:625` | `{this: this}` | Game-owner assignment is proceeding, specifically for a private room. |
-| `setGameOwnerNew` | `server-game/src/rooms.js:631` | `{this: this, newOwner}` | A new game owner has been chosen. |
-| `getRandomSpawn` | `server-game/src/rooms.js:649` | `{this: this, player, list, pos}` | A random spawn point is being picked for a player. |
-| `getBestSpawn` | `server-game/src/rooms.js:662` | `{this: this, player}` | The "furthest from enemies" best-spawn algorithm is starting for a player. |
-| `getBestSpawnLoop` | `server-game/src/rooms.js:672` | `{this: this, player, spwn, spawnPos, smallestDistance}` | The "furthest from enemies" best-spawn algorithm — fires once per candidate spawn point being scored. |
-| `getBestSpawnEnd` | `server-game/src/rooms.js:690` | `{this: this, player, best, bestDistance}` | The "furthest from enemies" best-spawn algorithm — fires once with the chosen spawn point. |
-| `getValidItemSpawns` | `server-game/src/rooms.js:706` | `{this: this, data}` | Scanning the map for valid item-spawn cells — fires before the scan starts. |
-| `getValidItemSpawnsLoop` | `server-game/src/rooms.js:714` | `{this: this, x, y, z}` | Scanning the map for valid item-spawn cells — fires once per cell being checked. |
-| `getValidItemSpawnsEnd` | `server-game/src/rooms.js:725` | `{this: this}` | Scanning the map for valid item-spawn cells — fires once the scan is complete. |
-| `notify` | `server-game/src/rooms.js:733` | `{this: this, client, text, timeoutTime}` | A toast/notification is being sent to one client, as part of a room-wide `room.notify(text, timeoutTime)` broadcast. |
-| `packChat` | `server-game/src/rooms.js:740` | `{this: this, output, text, id, chatType}` | Building a chat-message packet — fires before the packet body is assembled (runs after `censor.js` filtering has already happened). |
-| `packChatEnd` | `server-game/src/rooms.js:745` | `{this: this, output, text, id, chatType}` | Building a chat-message packet — fires after the packet body is assembled. |
-| `packSpawnItemPacket` | `server-game/src/rooms.js:749` | `{this: this, output, id, kind, x, y, z}` | Building an item-spawn packet — fires before the packet body is assembled. |
-| `packSpawnItemPacketEnd` | `server-game/src/rooms.js:756` | `{this: this, output, id, kind, x, y, z}` | Building an item-spawn packet — fires after the packet body is assembled. |
-| `packCollectItemPacket` | `server-game/src/rooms.js:760` | `{this: this, output, playerId, kind, index, id}` | Building an item-collected packet — fires before the packet body is assembled. |
-| `packCollectItemPacketEnd` | `server-game/src/rooms.js:766` | `{this: this, output, playerId, kind, index, id}` | Building an item-collected packet — fires after the packet body is assembled. |
-| `packAllItems` | `server-game/src/rooms.js:771` | `{this: this, output, pools}` | Building the full item-state packet sent on join — fires before the per-pool loop below. |
-| `packAllItemsLoop` | `server-game/src/rooms.js:776` | `{this: this, output, item, i}` | Building the full item-state packet sent on join — fires once per item being packed. |
-| `spawnItems` | `server-game/src/rooms.js:786` | `{this: this, pools, output}` | The periodic item-spawning algorithm is starting for this pass. |
-| `spawnItemsLoop` | `server-game/src/rooms.js:798` | `{this: this, pool, i, maximum, output}` | The item-spawning algorithm — fires once per item pool being processed. |
-| `spawnItemsLoopSpawn` | `server-game/src/rooms.js:807` | `{this: this, pool, i, maximum, output, x, y, z}` | The item-spawning algorithm — fires immediately before an individual item is actually spawned. |
-| `spawnItemsLoopSpawnEnd` | `server-game/src/rooms.js:814` | `{this: this, pool, i, maximum, output, x, y, z, item}` | The item-spawning algorithm — fires immediately after an individual item has been spawned. |
-| `spawnItemsEnd` | `server-game/src/rooms.js:820` | `{this: this, pools, output}` | The periodic item-spawning algorithm has finished this pass. |
-| `getItemSpawnFromQueue` | `server-game/src/rooms.js:828` | `{this: this, pos}` | Pulling the next queued spawn position — fires before the position is resolved. |
-| `getItemSpawnFromQueueEnd` | `server-game/src/rooms.js:832` | `{this: this, pos}` | Pulling the next queued spawn position — fires with the resolved position. |
-| `getUnusedPlayerId` | `server-game/src/rooms.js:838` | `{this: this}` | Allocating a free numeric player-id slot — fires before the scan starts. |
-| `getUnusedPlayerIdLoop` | `server-game/src/rooms.js:848` | `{this: this, i, client, player}` | Allocating a free numeric player-id slot — fires once per candidate id being checked. |
-| `getPreferredTeam` | `server-game/src/rooms.js:860` | `{this: this}` | Team-balancing logic for a joining player — fires before team counts are tallied. |
-| `getPreferredTeamEnd` | `server-game/src/rooms.js:868` | `{this: this, team1Count, team2Count}` | Team-balancing logic for a joining player — fires with the chosen team. |
-| `getPlayerClient` | `server-game/src/rooms.js:877` | `{this: this, client, player}` | Resolving a `Player` back to its owning `ClientConstructor`. |
-| `packAllPlayers` | `server-game/src/rooms.js:883` | `{this: this, output}` | Building the full player-roster packet sent on join — fires before the per-client loop below. |
-| `packAllPlayersLoop` | `server-game/src/rooms.js:887` | `{this: this, output, client}` | Building the full player-roster packet sent on join — fires once per player being packed. |
-| `sendToOne` | `server-game/src/rooms.js:896` | `{this: this, output, fromId, toId, debug}` | Unicast send to one client — fires before the target is resolved. |
-| `sendToOneFound` | `server-game/src/rooms.js:898` | `{this: this, output, fromId, toId, debug}` | Unicast send to one client — fires once the target client has been found. |
-| `sendToOthers` | `server-game/src/rooms.js:909` | `{this: this, output, fromId, debug}` | Broadcast to all clients but one — fires before the per-client loop below. |
-| `sendToOthersLoop` | `server-game/src/rooms.js:911` | `{this: this, client, output, fromId, debug}` | Broadcast to all clients but one — fires once per client being considered. |
-| `sendToOthersLoopFound` | `server-game/src/rooms.js:913` | `{this: this, client, output, fromId, debug}` | Broadcast to all clients but one — fires once for each client that actually receives the packet. |
-| `sendToAll` | `server-game/src/rooms.js:920` | `{this: this, output, fromId, debug}` | Broadcast to every client — fires before the per-client loop below; a plugin can set `plugins.cancel` here to replace default fan-out with custom per-client visibility filtering. |
-| `sendToAllLoop` | `server-game/src/rooms.js:922` | `{this: this, client, output, fromId, debug}` | Broadcast to every client — fires once per client being considered. |
-| `sendToAllLoopFound` | `server-game/src/rooms.js:924` | `{this: this, client, output, fromId, debug}` | Broadcast to every client — fires once for each client that actually receives the packet. |
-| `roomLoaded` | `server-game/src/rooms.js:931` | `{RoomConstructor}` | Module load, once — hands out the room class itself. |
+| `clientSync` | `server-game/src/rooms.js:532` | `{this: this, output}` | Building the full-state sync packet — fires once, before the per-client loop below. |
+| `clientSyncLoop` | `server-game/src/rooms.js:535` | `{ this: this, client, output }` | Building the full-state sync packet — fires once per client; a plugin can set `plugins.cancel` here to replace the default position data with its own (e.g. occlusion-based visibility filtering). |
+| `clientSyncEnd` | `server-game/src/rooms.js:541` | `{this: this, output}` | Building the full-state sync packet — fires once at the end, after every client has been packed. |
+| `joinPlayer` | `server-game/src/rooms.js:547` | `{this: this, info}` | A player is joining this room. |
+| `registerPlayerClient` | `server-game/src/rooms.js:562` | `{this: this, client}` | The new `ClientConstructor` is registered into the room's player list. |
+| `disconnectClient` | `server-game/src/rooms.js:568` | `{this: this, client}` | A player is leaving/disconnecting — the closest real equivalent to a "leave" hook (there is no separate `leavePlayer` event, despite the naming symmetry you might expect with `joinPlayer`). |
+| `getPlayerCountLoop` | `server-game/src/rooms.js:601` | `{this: this, count, uuids, usernames, sessions, player, extraDetails}` | Computing the room's live player count/roster — fires once per player being counted. |
+| `getPlayerCount` | `server-game/src/rooms.js:605` | `{this: this, count, uuids, usernames, sessions, extraDetails}` | Computing the room's live player count/roster — fires once with the final tally. |
+| `getOldestClientLoop` | `server-game/src/rooms.js:616` | `{this: this, client, oldestClient, oldestTime}` | Finding the longest-connected client (used for game-owner fallback) — fires once per client being checked. |
+| `getOldestClient` | `server-game/src/rooms.js:623` | `{this: this, oldestClient}` | Finding the longest-connected client (used for game-owner fallback) — fires once with the result. |
+| `packSetGameOwner` | `server-game/src/rooms.js:628` | `{this: this, output}` | Building the "game owner" packet — fires before the packet body is assembled. |
+| `packSetGameOwnerFound` | `server-game/src/rooms.js:630` | `{this: this, output}` | Building the "game owner" packet — fires once an owner has actually been found. |
+| `setGameOwner` | `server-game/src/rooms.js:638` | `{this: this}` | Game-owner assignment/reassignment is starting (private rooms only have an owner). |
+| `setGameOwnerPrivate` | `server-game/src/rooms.js:640` | `{this: this}` | Game-owner assignment is proceeding, specifically for a private room. |
+| `setGameOwnerNew` | `server-game/src/rooms.js:646` | `{this: this, newOwner}` | A new game owner has been chosen. |
+| `getRandomSpawn` | `server-game/src/rooms.js:664` | `{this: this, player, list, pos}` | A random spawn point is being picked for a player. |
+| `getBestSpawn` | `server-game/src/rooms.js:677` | `{this: this, player}` | The "furthest from enemies" best-spawn algorithm is starting for a player. |
+| `getBestSpawnLoop` | `server-game/src/rooms.js:687` | `{this: this, player, spwn, spawnPos, smallestDistance}` | The "furthest from enemies" best-spawn algorithm — fires once per candidate spawn point being scored. |
+| `getBestSpawnEnd` | `server-game/src/rooms.js:705` | `{this: this, player, best, bestDistance}` | The "furthest from enemies" best-spawn algorithm — fires once with the chosen spawn point. |
+| `getValidItemSpawns` | `server-game/src/rooms.js:721` | `{this: this, data}` | Scanning the map for valid item-spawn cells — fires before the scan starts. |
+| `getValidItemSpawnsLoop` | `server-game/src/rooms.js:729` | `{this: this, x, y, z}` | Scanning the map for valid item-spawn cells — fires once per cell being checked. |
+| `getValidItemSpawnsEnd` | `server-game/src/rooms.js:740` | `{this: this}` | Scanning the map for valid item-spawn cells — fires once the scan is complete. |
+| `notify` | `server-game/src/rooms.js:748` | `{this: this, client, text, timeoutTime}` | A toast/notification is being sent to one client, as part of a room-wide `room.notify(text, timeoutTime)` broadcast. |
+| `packChat` | `server-game/src/rooms.js:755` | `{this: this, output, text, id, chatType}` | Building a chat-message packet — fires before the packet body is assembled (runs after `censor.js` filtering has already happened). |
+| `packChatEnd` | `server-game/src/rooms.js:760` | `{this: this, output, text, id, chatType}` | Building a chat-message packet — fires after the packet body is assembled. |
+| `packSpawnItemPacket` | `server-game/src/rooms.js:764` | `{this: this, output, id, kind, x, y, z}` | Building an item-spawn packet — fires before the packet body is assembled. |
+| `packSpawnItemPacketEnd` | `server-game/src/rooms.js:771` | `{this: this, output, id, kind, x, y, z}` | Building an item-spawn packet — fires after the packet body is assembled. |
+| `packCollectItemPacket` | `server-game/src/rooms.js:775` | `{this: this, output, playerId, kind, index, id}` | Building an item-collected packet — fires before the packet body is assembled. |
+| `packCollectItemPacketEnd` | `server-game/src/rooms.js:781` | `{this: this, output, playerId, kind, index, id}` | Building an item-collected packet — fires after the packet body is assembled. |
+| `packAllItems` | `server-game/src/rooms.js:786` | `{this: this, output, pools}` | Building the full item-state packet sent on join — fires before the per-pool loop below. |
+| `packAllItemsLoop` | `server-game/src/rooms.js:791` | `{this: this, output, item, i}` | Building the full item-state packet sent on join — fires once per item being packed. |
+| `spawnItems` | `server-game/src/rooms.js:801` | `{this: this, pools, output}` | The periodic item-spawning algorithm is starting for this pass. |
+| `spawnItemsLoop` | `server-game/src/rooms.js:813` | `{this: this, pool, i, maximum, output}` | The item-spawning algorithm — fires once per item pool being processed. |
+| `spawnItemsLoopSpawn` | `server-game/src/rooms.js:822` | `{this: this, pool, i, maximum, output, x, y, z}` | The item-spawning algorithm — fires immediately before an individual item is actually spawned. |
+| `spawnItemsLoopSpawnEnd` | `server-game/src/rooms.js:829` | `{this: this, pool, i, maximum, output, x, y, z, item}` | The item-spawning algorithm — fires immediately after an individual item has been spawned. |
+| `spawnItemsEnd` | `server-game/src/rooms.js:835` | `{this: this, pools, output}` | The periodic item-spawning algorithm has finished this pass. |
+| `getItemSpawnFromQueue` | `server-game/src/rooms.js:843` | `{this: this, pos}` | Pulling the next queued spawn position — fires before the position is resolved. |
+| `getItemSpawnFromQueueEnd` | `server-game/src/rooms.js:847` | `{this: this, pos}` | Pulling the next queued spawn position — fires with the resolved position. |
+| `getUnusedPlayerId` | `server-game/src/rooms.js:853` | `{this: this}` | Allocating a free numeric player-id slot — fires before the scan starts. |
+| `getUnusedPlayerIdLoop` | `server-game/src/rooms.js:863` | `{this: this, i, client, player}` | Allocating a free numeric player-id slot — fires once per candidate id being checked. |
+| `getPreferredTeam` | `server-game/src/rooms.js:875` | `{this: this}` | Team-balancing logic for a joining player — fires before team counts are tallied. |
+| `getPreferredTeamEnd` | `server-game/src/rooms.js:883` | `{this: this, team1Count, team2Count}` | Team-balancing logic for a joining player — fires with the chosen team. |
+| `getPlayerClient` | `server-game/src/rooms.js:892` | `{this: this, client, player}` | Resolving a `Player` back to its owning `ClientConstructor`. |
+| `packAllPlayers` | `server-game/src/rooms.js:898` | `{this: this, output}` | Building the full player-roster packet sent on join — fires before the per-client loop below. |
+| `packAllPlayersLoop` | `server-game/src/rooms.js:902` | `{this: this, output, client}` | Building the full player-roster packet sent on join — fires once per player being packed. |
+| `sendToOne` | `server-game/src/rooms.js:911` | `{this: this, output, fromId, toId, debug}` | Unicast send to one client — fires before the target is resolved. |
+| `sendToOneFound` | `server-game/src/rooms.js:913` | `{this: this, output, fromId, toId, debug}` | Unicast send to one client — fires once the target client has been found. |
+| `sendToOthers` | `server-game/src/rooms.js:924` | `{this: this, output, fromId, debug}` | Broadcast to all clients but one — fires before the per-client loop below. |
+| `sendToOthersLoop` | `server-game/src/rooms.js:926` | `{this: this, client, output, fromId, debug}` | Broadcast to all clients but one — fires once per client being considered. |
+| `sendToOthersLoopFound` | `server-game/src/rooms.js:928` | `{this: this, client, output, fromId, debug}` | Broadcast to all clients but one — fires once for each client that actually receives the packet. |
+| `sendToAll` | `server-game/src/rooms.js:935` | `{this: this, output, fromId, debug}` | Broadcast to every client — fires before the per-client loop below; a plugin can set `plugins.cancel` here to replace default fan-out with custom per-client visibility filtering. |
+| `sendToAllLoop` | `server-game/src/rooms.js:937` | `{this: this, client, output, fromId, debug}` | Broadcast to every client — fires once per client being considered. |
+| `sendToAllLoopFound` | `server-game/src/rooms.js:939` | `{this: this, client, output, fromId, debug}` | Broadcast to every client — fires once for each client that actually receives the packet. |
+| `roomLoaded` | `server-game/src/rooms.js:946` | `{RoomConstructor}` | Module load, once — hands out the room class itself. |
 | `adminCommand` | `server-game/src/worker.js:67` | `{ payload: message }` | Main thread relayed an admin action into THIS specific room worker (e.g. a kick - see `roomManager.js`'s admin dispatch and legacyadmin's `game/moderationWorker.js`/`game/roomBridge.js`). Only meaningful once `ss.room` exists. |
 
 ---
@@ -2983,15 +2983,17 @@ Every `plugins.emit(...)` and `plugins.emitSync(...)` call site found in the fil
 
 > **Audience:** Plugin authors and AI agents · **Prereqs:** [Events (concept)](../events-concept.md)
 
-Every `plugins.emit(...)` and `plugins.emitSync(...)` call site found in the files below, extracted directly from source - not hand-maintained. Unprefixed at the call site; `PluginManager.emit` adds `game:` before checking for listeners, so e.g. the first row below actually fires as `game:bulletHitEffect`.
+Every `plugins.emit(...)` and `plugins.emitSync(...)` call site found in the files below, extracted directly from source - not hand-maintained. Unprefixed at the call site; `PluginManager.emit` adds `game:` before checking for listeners, so e.g. the first row below actually fires as `game:explosionHit`.
 
 | Event | Location | Payload | Fires when |
 |---|---|---|---|
-| `bulletHitEffect` | `src/shell/bullets.js:146` | `{ x, y, z, dx, dy, dz, player: this.player }` | A bullet impact occurred (wall or player) — a visual/effect hook, fires on both client and server. |
-| `bulletHitSpriteAfter` | `src/shell/bullets.js:163` | `{ sprite: s }` | After the smoke puff for a bullet impact has been set up on the client; `sprite` is the sprite (replace sprite.animColors to recolour it). |
-| `bulletHitAfter` | `src/shell/bullets.js:166` | `{ x, y, z, dx, dy, dz, player: this.player }` | After hit resolution/damage has been applied for that bullet. |
-| `grenadeUpdate` | `src/shell/bullets.js:341` | `data` | Synchronous physics extension point. Payload: `{ this, args, run, result }`. `run(...args)` calls the default operation without redispatching this event. Set `result` and `plugins.cancel = true` to replace the operation; respect earlier cancellation. Listeners must not return promises. |
-| `grenadeThrow` | `src/shell/bullets.js:404` | `data` | Synchronous physics extension point. Payload: `{ this, args, run, result }`. `run(...args)` calls the default operation without redispatching this event. Set `result` and `plugins.cancel = true` to replace the operation; respect earlier cancellation. Listeners must not return promises. |
+| `explosionHit` | `src/shell/bullets.js:10` | `data` | Synchronous hook before applying splash damage to a player. Payload contains the explosion, player, damage and cancel. A listener can change damage or set cancel to true to skip this hit. |
+| `bulletHitEffect` | `src/shell/bullets.js:152` | `{ x, y, z, dx, dy, dz, player: this.player }` | A bullet impact occurred (wall or player) — a visual/effect hook, fires on both client and server. |
+| `bulletHitSpriteAfter` | `src/shell/bullets.js:169` | `{ sprite: s }` | After the smoke puff for a bullet impact has been set up on the client; `sprite` is the sprite (replace sprite.animColors to recolour it). |
+| `bulletHitAfter` | `src/shell/bullets.js:172` | `{ x, y, z, dx, dy, dz, player: this.player }` | After hit resolution/damage has been applied for that bullet. |
+| `rocketExplode` | `src/shell/bullets.js:291` | `data` | Synchronous rocket explosion hook. Payload contains the rocket, the map impact point (null for a player hit or an expired rocket), and handled. Set handled to true after providing custom server-side blast damage. The normal rocket visual effects and recycling still run. |
+| `grenadeUpdate` | `src/shell/bullets.js:351` | `data` | Synchronous physics extension point. Payload: `{ this, args, run, result }`. `run(...args)` calls the default operation without redispatching this event. Set `result` and `plugins.cancel = true` to replace the operation; respect earlier cancellation. Listeners must not return promises. |
+| `grenadeThrow` | `src/shell/bullets.js:414` | `data` | Synchronous physics extension point. Payload: `{ this, args, run, result }`. `run(...args)` calls the default operation without redispatching this event. Set `result` and `plugins.cancel = true` to replace the operation; respect earlier cancellation. Listeners must not return promises. |
 | `setUpShopAvailableBeforeEventLoop` | `src/shell/catalog.js:255` | `{ shop, Math, items, mondayStart, eventsMonday }` | Inside the weekly shop-rotation algorithm, before seasonal-event item pools are folded into the candidate set. |
 | `setUpShopAvailableBeforeApply` | `src/shell/catalog.js:309` | `{ shop, Math, items, mondayStart, eventsMonday }` | Inside the weekly shop-rotation algorithm, before the final tier selection is written to the database. |
 | `colliderSetParams` | `src/shell/collider.js:66` | `data` | Synchronous physics extension point. Payload: `{ this, args, run, result }`. `run(...args)` calls the default operation without redispatching this event. Set `result` and `plugins.cancel = true` to replace the operation; respect earlier cancellation. Listeners must not return promises. |
@@ -3005,12 +3007,12 @@ Every `plugins.emit(...)` and `plugins.emitSync(...)` call site found in the fil
 | `constantsFinished` | `src/shell/constants.js:544` | `{}` | All shared constants/enums have been computed at module load — signals other shared modules that it's now safe to reference them. |
 | `eventsInit` | `src/shell/events.js:256` | `{ events: this.events, this: this }` | The seasonal `EventManager` finished loading `defaultEvents`. This same call site fires under either `services:` or `game:` depending on which process is running it. |
 | `GameTypesInit` | `src/shell/gametypes.js:144` | `{ GameTypes, ItemTypes, defaultOptions }` | Before `GameTypes` is deep-merged against `defaultOptions` — the extension point for registering an entirely new gamemode. |
-| `fireEggk47` | `src/shell/guns.js:117` | `{this: this, pos, dir, Eggk47}` | The Eggk47 fired — immediately followed by `if (!plugins.cancel) Bullet.fire(...)`, so a listener can fully replace this weapon's projectile behavior by setting `plugins.cancel`. |
-| `fireDozenGauge` | `src/shell/guns.js:147` | `{this: this, pos, dir, DozenGauge}` | The Dozen Gauge fired — same `plugins.cancel` override pattern as `fireEggk47`. |
-| `fireDozenGaugeBullet` | `src/shell/guns.js:154` | `{this: this, pos, v1: this.v1, DozenGauge}` | One pellet of the Dozen Gauge's shotgun spread is about to fire — fires once per pellet, distinct from the single `fireDozenGauge` event for the overall trigger pull. |
-| `fireCSG1` | `src/shell/guns.js:185` | `{this: this, pos, dir, CSG1}` | The CSG1 (Free Ranger) fired — same `plugins.cancel` override pattern as `fireEggk47`. |
-| `fireCluck9mm` | `src/shell/guns.js:215` | `{this: this, pos, dir, Cluck9mm}` | The Cluck9mm fired — same `plugins.cancel` override pattern as `fireEggk47`. |
-| `fireRPEGG` | `src/shell/guns.js:247` | `{this: this, pos, dir, RPEGG}` | The RPEGG (Eggsploder) fired — followed by `if (!plugins.cancel) Rocket.fire(...)` rather than `Bullet.fire(...)`, since this weapon fires a rocket projectile. |
+| `fireEggk47` | `src/shell/guns.js:121` | `{this: this, pos, dir, Eggk47}` | The Eggk47 fired — immediately followed by `if (!plugins.cancel) Bullet.fire(...)`, so a listener can fully replace this weapon's projectile behavior by setting `plugins.cancel`. |
+| `fireDozenGauge` | `src/shell/guns.js:151` | `{this: this, pos, dir, DozenGauge}` | The Dozen Gauge fired — same `plugins.cancel` override pattern as `fireEggk47`. |
+| `fireDozenGaugeBullet` | `src/shell/guns.js:158` | `{this: this, pos, v1: this.v1, DozenGauge}` | One pellet of the Dozen Gauge's shotgun spread is about to fire — fires once per pellet, distinct from the single `fireDozenGauge` event for the overall trigger pull. |
+| `fireCSG1` | `src/shell/guns.js:189` | `{this: this, pos, dir, CSG1}` | The CSG1 (Free Ranger) fired — same `plugins.cancel` override pattern as `fireEggk47`. |
+| `fireCluck9mm` | `src/shell/guns.js:219` | `{this: this, pos, dir, Cluck9mm}` | The Cluck9mm fired — same `plugins.cancel` override pattern as `fireEggk47`. |
+| `fireRPEGG` | `src/shell/guns.js:251` | `{this: this, pos, dir, RPEGG}` | The RPEGG (Eggsploder) fired — followed by `if (!plugins.cancel) Rocket.fire(...)` rather than `Bullet.fire(...)`, since this weapon fires a rocket projectile. |
 | `AllItems` | `src/shell/items.js:100` | `{ AllItems, ItemActor, dummyItem }` | Before the flat pickup-item array (`AMMO`, `GRENADE`, …) is indexed into `ItemTypes` — push a new pickup item type onto `data.AllItems` here. Fired from inside the exported `initItems()` function, called explicitly once `plugins.loadPlugins('game')` resolves (see `server-game/run-game.js` and `server-game/src/worker.js`) rather than automatically at module load — module-load-time firing was unreliable server-side. Still fires immediately at module load on the client, where no such ordering issue exists. |
 | `itemsLoaded` | `src/shell/items.js:109` | `{ AllItems, ItemTypes, ItemActor, dummyItem }` | After pickup items are indexed — `ItemTypes` and each item's `id` are now final. Same `initItems()` timing as `AllItems` above. |
 | `loadMeshesBeforeMaterial` | `src/shell/loading.js:79` | `{mesh}` | During mesh loading, before a material is assigned — lets a plugin swap in a different material/texture. |
@@ -3018,12 +3020,12 @@ Every `plugins.emit(...)` and `plugins.emitSync(...)` call site found in the fil
 | `updateBefore` | `src/shell/player.js:246` | `{ player: this, delta, resim }` | Start of `Player.update()`, before movement/physics for that tick — the main per-player-per-tick hook. |
 | `playerMovement` | `src/shell/player.js:475` | `data` | Synchronous physics extension point. Payload: `{ this, args, run, result }`. `run(...args)` calls the default operation without redispatching this event. Set `result` and `plugins.cancel = true` to replace the operation; respect earlier cancellation. Listeners must not return promises. |
 | `playerSnapshot` | `src/shell/player.js:595` | `data` | Synchronous physics extension point. Payload: `{ this, args, run, result }`. `run(...args)` calls the default operation without redispatching this event. Set `result` and `plugins.cancel = true` to replace the operation; respect earlier cancellation. Listeners must not return promises. |
-| `playerMoveY` | `src/shell/player.js:742` | `data` | Synchronous physics extension point. Payload: `{ this, args, run, result }`. `run(...args)` calls the default operation without redispatching this event. Set `result` and `plugins.cancel = true` to replace the operation; respect earlier cancellation. Listeners must not return promises. |
-| `onStandOnBlock` | `src/shell/player.js:816` | `{mesh, this: this, out}` | Per-tick, when a player's feet resolve against a block mesh — used for special surface behavior (e.g. a parkour gamemode). |
-| `onStandOnTile` | `src/shell/player.js:819` | `{mesh, this: this}` | Per-tick, when a player's feet resolve against a tile mesh — same use case as `onStandOnBlock` for a different mesh category. |
-| `canJump` | `src/shell/player.js:828` | `{ this: this, canJump }` | Before jump eligibility is finalized — a listener can override the boolean. |
-| `scoreKillEggs` | `src/shell/player.js:1190` | `data` | Server-side, a kill is about to be rewarded with eggs via services. Set `data.cancel = true` (its own flag, not `plugins.cancel`) to skip the default reward, e.g. to pay something else instead (zombiesmode's capped per-zombie eggs). |
-| `onPlayerDeath` | `src/shell/player.js:1279` | `{player: this, firedId}` | A player has died — `firedId` identifies the killer (or is absent/null for an environmental death). |
+| `playerMoveY` | `src/shell/player.js:744` | `data` | Synchronous physics extension point. Payload: `{ this, args, run, result }`. `run(...args)` calls the default operation without redispatching this event. Set `result` and `plugins.cancel = true` to replace the operation; respect earlier cancellation. Listeners must not return promises. |
+| `onStandOnBlock` | `src/shell/player.js:818` | `{mesh, this: this, out}` | Per-tick, when a player's feet resolve against a block mesh — used for special surface behavior (e.g. a parkour gamemode). |
+| `onStandOnTile` | `src/shell/player.js:821` | `{mesh, this: this}` | Per-tick, when a player's feet resolve against a tile mesh — same use case as `onStandOnBlock` for a different mesh category. |
+| `canJump` | `src/shell/player.js:830` | `{ this: this, canJump }` | Before jump eligibility is finalized — a listener can override the boolean. |
+| `scoreKillEggs` | `src/shell/player.js:1212` | `data` | Server-side, a kill is about to be rewarded with eggs via services. Set `data.cancel = true` (its own flag, not `plugins.cancel`) to skip the default reward, e.g. to pay something else instead (zombiesmode's capped per-zombie eggs). |
+| `onPlayerDeath` | `src/shell/player.js:1301` | `{player: this, firedId}` | A player has died — `firedId` identifies the killer (or is absent/null for an environmental death). |
 | `prepareBabylonBefore` | `src/shell/general/prepare-babylons.js:91` | `{ baseBabylons, babylonDirFiles, addBabylonToZip }` | Model-build pipeline: register new `.babylon` filenames into `data.baseBabylons` before file paths are resolved. |
 | `prepareBabylon` | `src/shell/general/prepare-babylons.js:130` | `{ filename, baseBabylon: undefined, extraBabylons }` | Model-build pipeline: supply the actual file path for a previously-registered `.babylon` filename. |
 | `prepareBabylonExtra` | `src/shell/general/prepare-babylons.js:188` | `{ filename, baseBabylon, extraBabylonData, item }` | Model-build pipeline: reconcile a per-item "extra" babylon/skeleton against the base model (e.g. bone-index fixups). |
@@ -5998,6 +6000,7 @@ Every entry in `Comm.Code` (`src/shell/comm.js`), extracted directly from source
 | `loginRequired` | `38` | SERVER: unused/unknown |
 | `banned` | `39` | SERVER: have been booted from a game. |
 | `gameLocked` | `40` | SERVER: room has been locked from the public. doesnt seem to have kicked them. |
+| `verticalMovement` | `41` | LEGACYSHELL ADDED SERVER: initial impulse and authoritative vertical movement until landing |
 | `startReload` | `48` | - |
 | `fire` | `49` | - |
 | `setGameOwner` | `50` | LEGACYSHELL ADDED SERVER: room has a new owner set |
@@ -7896,6 +7899,29 @@ This is the real, currently-shipping plugin the [Persistent Storage](../../../..
 ## Notes
 
 Hooks `services:setUpShopAvailableBeforeApply` (see [the weekly shop rotation algorithm](../../../../docs/05-Codebase%20Reference/catalog-and-items.md#the-weekly-shop-rotation-algorithm-setupshopavailable)) - this only fires on the **services** server, so a game or client server instance loading this plugin does nothing (there's no explicit `plugins.type` guard for it, but the hook it listens for simply never fires anywhere else). Discord message text over 2000 characters is automatically split across multiple messages (`compress2kChars`) rather than truncated or rejected by Discord's own limit.
+
+---
+
+## wiki/plugins/Plugin Docs/Default/benedictbox/info.md
+
+> **Canonical source:** [`plugins_default/benedictbox/README.md`](https://github.com/onlypuppy7/LegacyShell/blob/main/plugins_default/benedictbox/README.md) - edit that file, not this page (this page is built live from it, nothing here is a tracked copy).
+
+# Benedict Box
+
+Adds a new primary weapon with the existing RPEGG model, reload animation and sounds.
+
+- 3 rockets loaded, 27 in reserve. Ammo pickups give 3 rockets.
+- Click again 0.1–0.5 seconds after a shot to fire a quick follow-up. Miss the window and the launcher takes 2 seconds from the last shot to recover.
+- Rockets travel 75% faster than the RPEGG with a quarter of its base splash damage.
+- No aiming down sights.
+- Fire at the ground nearby for a boost of roughly two tiles. The launcher does not damage its owner.
+- The server sends the initial lift immediately and syncs it until landing, including when OnlyGuard replaces the normal room sync packets.
+
+Run `node plugins_default/benedictbox/test.js` to check the plugin.
+
+The weapon uses the shared `Gun.canFire()` cooldown check and `canAim` property. The `game:rocketExplode` and `game:explosionHit` hooks handle the ground boost and self-damage rule. `Player.applyVerticalImpulse()` handles the server packet and client movement reconciliation.
+
+v1.1.0 was tested with two real browser clients in a private Flat match with OnlyGuard enabled and 75ms of additional latency in each direction. Three single ground shots and a three-rocket burst reached approximately the same height on both clients and the server, and both clients returned to the ground.
 
 ---
 

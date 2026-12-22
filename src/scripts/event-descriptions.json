@@ -30,6 +30,8 @@
 
   "src/shell/bullets.js#bulletHitEffect": "A bullet impact occurred (wall or player) — a visual/effect hook, fires on both client and server.",
   "src/shell/bullets.js#bulletHitAfter": "After hit resolution/damage has been applied for that bullet.",
+  "src/shell/bullets.js#rocketExplode": "Synchronous rocket explosion hook. Payload contains the rocket, the map impact point (null for a player hit or an expired rocket), and handled. Set handled to true after providing custom server-side blast damage. The normal rocket visual effects and recycling still run.",
+  "src/shell/bullets.js#explosionHit": "Synchronous hook before applying splash damage to a player. Payload contains the explosion, player, damage and cancel. A listener can change damage or set cancel to true to skip this hit.",
   "src/shell/catalog.js#setUpShopAvailableBeforeEventLoop": "Inside the weekly shop-rotation algorithm, before seasonal-event item pools are folded into the candidate set.",
   "src/shell/catalog.js#setUpShopAvailableBeforeApply": "Inside the weekly shop-rotation algorithm, before the final tier selection is written to the database.",
   "src/shell/constants.js#constantsFinished": "All shared constants/enums have been computed at module load — signals other shared modules that it's now safe to reference them.",

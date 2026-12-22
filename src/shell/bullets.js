@@ -5,6 +5,12 @@ import Comm from "#comm";
 import { plugins } from "#plugins";
 //
 
+export function applyExplosionHit(explosion, player, damage) {
+    var data = { explosion, player, damage, cancel: false };
+    plugins.emitSync('explosionHit', data);
+    if (!data.cancel && !plugins.cancel) player.hit(data.damage, explosion.player, explosion.x, explosion.y, undefined, explosion.damage);
+};
+
 //(server-only-start)
 var room, Collider;
 var tv1 = new BABYLON.Vector3;
@@ -55,7 +61,7 @@ function checkExplosionCollisions (explosion) { //stolen from rtw 🥺
                 // console.log("who was hit?", player.id, player.name);
                 // console.log("who fired it?", explosion.player.id, explosion.player.name);
                 // console.log(scalingFactor, exponent, modifier, damage);
-                player.hit(damage, explosion.player, explosion.x, explosion.y, undefined, explosion.damage);
+                applyExplosionHit(explosion, player, damage);
             };
         };
     });
@@ -257,13 +263,14 @@ Rocket.origin = new BABYLON.Vector3;
 Rocket.direction = new BABYLON.Vector3;
 Rocket.prototype.remove = function () {
     // devlog("Recycling rocket", this, this?.actor?.remove);
+    if (!this.active) return;
     getMunitionsManager().rocketPool.recycle(this);
     this.actor && this.actor.remove();
     this.active = false;
 };
 Rocket.prototype.update = function (delta) {
     if (Rocket.origin.set(this.x, this.y, this.z), Rocket.direction.set(this.dx, this.dy, this.dz), !Collider.rayCollidesWithPlayer(Rocket.origin, Rocket.direction, this)) {
-        if (this.range <= 0) return this.x -= this.dx, this.y -= this.dy, this.z -= this.dz, this.explode(), void this.remove();
+        if (this.range <= 0) return this.x -= this.dx, this.y -= this.dy, this.z -= this.dz, this.explode(this.mapImpact);
         if (!this.active) return;
         this.x += this.dx * delta, this.y += this.dy * delta, this.z += this.dz * delta, this.ttArmed -= delta, this.range -= this.velocity * delta, this.actor && this.actor.update()
     }
@@ -276,16 +283,19 @@ Rocket.prototype.fireThis = function (player, pos, dir, weaponClass) {
     var v = dir.clone().normalize();
     this.dx = v.x * weaponClass.velocity, this.dy = v.y * weaponClass.velocity, this.dz = v.z * weaponClass.velocity, this.damage = weaponClass.damage, this.active = true, this.range = weaponClass.range, this.velocity = weaponClass.velocity;
     var res = Collider.rayCollidesWithMap(pos, dir, Collider.projectileCollidesWithCell.bind(Collider));
+    this.mapImpact = res ? res.pick.pickedPoint.clone() : null;
     res && (this.actor && this.end.copyFrom(res.pick.pickedPoint), this.range = BABYLON.Vector3.Distance(pos, res.pick.pickedPoint)), this.actor && this.actor.fire()
 };
-Rocket.prototype.explode = function () {
+Rocket.prototype.explode = function (impact = null) {
+    var data = { rocket: this, impact, handled: false };
+    plugins.emitSync('rocketExplode', data);
     if (this.actor) {
         addExplosion(this.x, this.y, this.z, this.damage, this.radius);
         var pos = new BABYLON.Vector3(this.x, this.y, this.z);
         playSoundIndependent(this.actor.explodeSound, {pos});
         //this.actor.explodeSound.setPosition(pos);
         //this.actor.explodeSound.play();
-    } else checkExplosionCollisions(this);
+    } else if (!data.handled) checkExplosionCollisions(this);
     this.remove()
 };
 Rocket.prototype.poof = function () {
@@ -303,7 +313,7 @@ Rocket.prototype.poof = function () {
     this.remove();
 };
 Rocket.prototype.collidesWithMap = function (res) {
-    this.x -= this.dx, this.y -= this.dy, this.z -= this.dz, this.ttArmed <= 0 ? this.explode() : this.poof()
+    this.x -= this.dx, this.y -= this.dy, this.z -= this.dz, this.ttArmed <= 0 ? this.explode(res?.pick?.pickedPoint || this.mapImpact) : this.poof()
 };
 Rocket.prototype.collidesWithPlayer = function (player) {
     this.ttArmed <= 0 ? (this.actor || (this.player, tv1.x, tv1.z), this.explode()) : (this.actor || (this.player, tv1.x, tv1.z), this.poof())
